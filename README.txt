@@ -3,7 +3,7 @@ AngKorClient
 1. Install Node.js LTS + Java 17/21
 2. npm.cmd install
 3. npm.cmd start        (test)
-4. npm.cmd run build    -> dist\AngKorClient Setup 1.0.1.exe
+4. npm.cmd run build    -> dist\AngKorClient Setup 1.0.2.exe
 
 Auto-updates
 ------------
@@ -16,8 +16,8 @@ To publish an update:
 1. Increase the version in package.json.
 2. Push the changes to the launcher branch.
 3. Create and push a matching tag, for example:
-     git tag v1.0.2
-     git push origin v1.0.2
+     git tag v1.0.3
+     git push origin v1.0.3
 4. Wait for the "Publish Windows release" workflow to finish in GitHub Actions.
 
 The workflow publishes the installer and update metadata needed by
