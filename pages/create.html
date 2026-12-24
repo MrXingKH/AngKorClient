@@ -1,0 +1,50 @@
+<div class="lc lc-create-overlay">
+  <section class="lc-create-modal" role="dialog" aria-modal="true" aria-labelledby="ct">
+    <header class="lc-create-head">
+      <h2 id="ct">Create instance</h2>
+      <button type="button" class="lc-create-close" id="lc-close" aria-label="Close"><i data-ico="close"></i></button>
+    </header>
+    <div class="lc-create-body">
+      <div class="lc-create-icon-tools">
+        <button type="button" id="pic" class="lc-create-icon-preview" aria-label="Edit profile icon" title="Edit profile icon"></button>
+        <div class="lc-create-icon-actions">
+          <button type="button" class="lc-create-action" id="pup"><i data-ico="upload"></i>Upload</button>
+          <button type="button" class="lc-create-action" id="prn"><i data-ico="rotate"></i>Randomize</button>
+          <button type="button" class="lc-create-action" id="pcu"><i data-ico="palette"></i>Customize</button>
+        </div>
+      </div>
+      <div class="lc-config lc-create-config">
+        <label for="cn">Name</label>
+        <input type="text" id="cn" maxlength="40" placeholder="Give your profile a name">
+
+        <label>Loader</label>
+        <div class="chips" id="cl" role="group" aria-label="Mod loader"></div>
+
+        <label for="cv-trigger">Game version</label>
+        <div class="lc-version-select" id="cv-select">
+          <select id="cv" tabindex="-1" aria-hidden="true"></select>
+          <button type="button" class="lc-version-trigger" id="cv-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lc-version-options">
+            <span id="cv-selected">Loading versions...</span><i data-ico="chevD"></i>
+          </button>
+        </div>
+
+        <div id="lvbox">
+          <label>Loader version</label>
+          <div class="chips" id="lvc" role="group" aria-label="Loader version"></div>
+          <select id="lvo" style="display:none;margin-top:10px"></select>
+          <div class="note" id="lvn"></div>
+        </div>
+
+        <div class="lc-memory">
+          <label for="cm">Memory allocation<span class="grow"></span><b id="cmv"></b></label>
+          <input type="range" id="cm" min="1" max="16" step="0.5">
+        </div>
+        <div class="lc-profile-path"><i data-ico="folder"></i><span>Separate game folder for each profile</span></div>
+      </div>
+    </div>
+    <footer class="lc-create-footer">
+      <button type="button" class="lc-create-back" id="cx"><i data-ico="chevL"></i>Back</button>
+      <button type="button" class="lc-create-submit" id="cs"></button>
+    </footer>
+  </section>
+</div>

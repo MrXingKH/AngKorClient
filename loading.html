@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AngKorClient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap">
+  <style>
+    *{box-sizing:border-box}
+    body{width:100vw;height:100vh;margin:0;display:grid;place-items:center;overflow:hidden;background:#090b10;color:#f5f6fa;font:14px "Kantumruy Pro","Segoe UI","Leelawadee UI",sans-serif}
+    .scene{position:fixed;inset:0;background:linear-gradient(90deg,#090b10f2 0%,#090b10b8 48%,#090b1033 100%),linear-gradient(0deg,#090b10a6,transparent 58%),url("img/angkor-play.webp") center 48%/cover no-repeat;transform:scale(1.015)}
+    .scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 34% 50%,transparent 0%,#090b1040 72%,#090b1080 100%)}
+    .loading-card{position:relative;width:min(520px,calc(100vw - 48px));padding:38px 40px 32px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#11141ae8,#0b0d12e8);box-shadow:0 24px 80px #0009, inset 0 1px #ffffff12;backdrop-filter:blur(16px);animation:appear .55s ease-out both}
+    .brand{display:flex;align-items:center;gap:17px}
+    .brand-mark{width:64px;height:64px;display:grid;place-items:center;flex:none;border:1px solid #d9a32350;border-radius:17px;background:linear-gradient(145deg,#d9a32320,#b9821c0c);box-shadow:0 8px 26px #d9a32316}
+    .brand-mark img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 10px #d9a32350)}
+    .brand-name{margin:0;font-size:23px;font-weight:700;letter-spacing:2.5px;line-height:1.2}
+    .brand-kh{margin:5px 0 0;color:#d9a323;font:16px Moul,"Leelawadee UI",serif}
+    .divider{height:1px;margin:27px 0 23px;background:linear-gradient(90deg,#d9a32355,#ffffff12 75%,transparent)}
+    .status-row{display:flex;align-items:center;gap:13px}
+    .spinner{position:relative;width:24px;height:24px;flex:none;border:2px solid #ffffff20;border-top-color:#e4b844;border-right-color:#e4b844;border-radius:50%;animation:spin .85s linear infinite}
+    .spinner:after{content:"";position:absolute;inset:5px;border:1px solid #d9a32355;border-radius:50%}
+    .status-copy{min-width:0}
+    .status-title{display:block;color:#f5f6fa;font-size:15px;font-weight:600;letter-spacing:.1px}
+    .status-subtitle{display:block;margin-top:3px;color:#a6adbb;font-size:12px}
+    .progress-track{height:4px;margin-top:23px;overflow:hidden;border-radius:99px;background:#ffffff16}
+    .progress-fill{display:block;width:34%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a87512,#f0ce72,#d9a323);box-shadow:0 0 14px #d9a32380;animation:progress 1.65s ease-in-out infinite}
+    .footnote{margin:13px 0 0;color:#7f8797;font-size:11px;letter-spacing:.35px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes progress{0%{transform:translateX(-115%)}60%,100%{transform:translateX(310%)}}
+    @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:600px){
+      .loading-card{padding:28px 25px 24px}
+      .brand-mark{width:56px;height:56px}
+      .brand-mark img{width:40px;height:40px}
+      .brand-name{font-size:19px;letter-spacing:1.8px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+      .progress-fill{width:100%;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <main class="loading-card" aria-label="AngKorClient loading">
+    <div class="brand">
+      <span class="brand-mark"><img src="img/logo.png" alt=""></span>
+      <div>
+        <h1 class="brand-name">ANGKORCLIENT</h1>
+        <p class="brand-kh">អង្គរ</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="status-row" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <div class="status-copy">
+        <span class="status-title">Preparing your launcher</span>
+        <span class="status-subtitle">កំពុងរៀបចំកម្មវិធី...</span>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><i class="progress-fill"></i></div>
+    <p class="footnote">Getting everything ready for your next adventure</p>
+  </main>
+</body>
+</html>

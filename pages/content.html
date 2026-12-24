@@ -1,0 +1,91 @@
+<div class="ct cb-market">
+  <div class="cb-market-header">
+    <div class="cb-profile">
+      <div class="cb-profile-icon" id="cb-profile-icon"></div>
+      <div class="cb-profile-copy"><b id="cb-profile-name"></b><small id="cb-profile-meta"></small></div>
+    </div>
+    <div class="cb-dropdown cb-type" data-select="cb-type" data-label="cb-type-label">
+      <span class="sr-only" id="cb-type-label">Mods</span>
+      <div class="cb-type-tabs" role="tablist" aria-label="Content type">
+        <button type="button" role="tab" data-menu-value="mods" aria-selected="true"><i data-ico="puzzle"></i>Mods</button>
+        <button type="button" role="tab" data-menu-value="resourcepacks" aria-selected="false"><i data-ico="image"></i>Resource Packs</button>
+        <button type="button" role="tab" data-menu-value="shaders" aria-selected="false"><i data-ico="sparkles"></i>Shaders</button>
+      </div>
+      <button class="cb-dropdown-trigger cb-type-more" type="button" aria-label="More content types" aria-haspopup="listbox" aria-expanded="false" aria-controls="cb-type-menu"><i data-ico="dots"></i></button>
+      <div class="cb-dropdown-menu" id="cb-type-menu" role="listbox" aria-label="More content types">
+        <button type="button" role="option" data-menu-value="datapacks" aria-selected="false">Data Packs</button>
+        <button type="button" role="option" data-menu-value="worldmaps" aria-selected="false">World Maps</button>
+      </div>
+      <select id="cb-type" aria-label="Content type" hidden><option value="mods">Mods</option><option value="resourcepacks">Resource Packs</option><option value="shaders">Shaders</option><option value="datapacks">Data Packs</option><option value="worldmaps">World Maps</option></select>
+    </div>
+    <button class="btn sq cb-back" id="cc" title="Back to profile" aria-label="Close content browser" data-ico="close"></button>
+  </div>
+
+  <div class="cb-toolbar" id="bar">
+    <div class="cb-mode-switch" id="cb-mode-switch" role="tablist" aria-label="Content view">
+      <button type="button" role="tab" data-mode="browse" aria-selected="true" class="on">Browse</button>
+      <button type="button" role="tab" data-mode="installed" aria-selected="false">Installed</button>
+    </div>
+    <button class="cb-hide-installed" id="cb-hide-installed" type="button" aria-pressed="false"><i data-ico="eye"></i><span>Hide installed</span></button>
+    <div class="cb-toolbar-spacer"></div>
+    <div class="cb-dropdown cb-provider" data-select="cb-provider" data-label="cb-provider-label">
+      <button class="cb-dropdown-trigger" type="button" aria-label="Content provider" aria-haspopup="listbox" aria-expanded="false" aria-controls="cb-source-menu">
+        <span class="cb-provider-icon cb-modrinth-icon" id="cb-provider-icon"><img src="img/modrinth.svg" alt=""></span><span id="cb-provider-label">Modrinth</span><i data-ico="chevD"></i>
+      </button>
+      <div class="cb-dropdown-menu" id="cb-source-menu" role="listbox" aria-label="Content provider">
+        <button type="button" role="option" data-source="modrinth" aria-selected="true"><span class="cb-provider-icon cb-modrinth-icon"><img src="img/modrinth.svg" alt=""></span>Modrinth</button>
+        <button type="button" role="option" data-source="curseforge" aria-selected="false"><span class="cb-provider-icon cb-curseforge-icon"><img src="img/curseforge.svg" alt=""></span>CurseForge</button>
+      </div>
+      <select id="cb-provider" aria-label="Content provider" hidden><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select>
+    </div>
+    <button class="btn sq cb-refresh" id="cb-refresh" type="button" title="Refresh results" aria-label="Refresh results" data-ico="refresh"></button>
+  </div>
+
+  <div class="search cb-search-row">
+    <i data-ico="search"></i><input type="text" id="cq" placeholder="Search mods...">
+  </div>
+
+  <div class="cb-controls-row">
+    <div class="cb-control cb-sort-control">
+      <span>Sort by:</span>
+      <div class="cb-dropdown cb-sort" data-select="so" data-label="cb-sort-label">
+        <button class="cb-dropdown-trigger" type="button" aria-label="Sort projects" aria-haspopup="listbox" aria-expanded="false" aria-controls="cb-sort-menu"><span id="cb-sort-label">Relevance</span><i data-ico="chevD"></i></button>
+        <div class="cb-dropdown-menu" id="cb-sort-menu" role="listbox" aria-label="Sort projects">
+          <button type="button" role="option" data-menu-value="downloads" aria-selected="false">Popularity</button>
+          <button type="button" role="option" data-menu-value="relevance" aria-selected="true">Relevance</button>
+          <button type="button" role="option" data-menu-value="follows" aria-selected="false">Follows</button>
+          <button type="button" role="option" data-menu-value="newest" aria-selected="false">Newest</button>
+          <button type="button" role="option" data-menu-value="updated" aria-selected="false">Updated</button>
+        </div>
+        <select id="so" aria-label="Sort projects" hidden><option value="downloads">Popularity</option><option value="relevance" selected>Relevance</option><option value="follows">Follows</option><option value="newest">Newest</option><option value="updated">Updated</option></select>
+      </div>
+    </div>
+    <div class="cb-control cb-view-control"><span>View:</span>
+      <div class="cb-dropdown cb-view" data-select="vw" data-label="cb-view-label">
+        <button class="cb-dropdown-trigger" type="button" aria-label="Projects per batch" aria-haspopup="listbox" aria-expanded="false" aria-controls="cb-view-menu"><span id="cb-view-label">20</span><i data-ico="chevD"></i></button>
+        <div class="cb-dropdown-menu" id="cb-view-menu" role="listbox" aria-label="Projects per batch">
+          <button type="button" role="option" data-menu-value="20" aria-selected="true">20</button>
+          <button type="button" role="option" data-menu-value="40" aria-selected="false">40</button>
+          <button type="button" role="option" data-menu-value="60" aria-selected="false">60</button>
+        </div>
+        <select id="vw" aria-label="Projects per batch" hidden><option selected>20</option><option>40</option><option>60</option></select>
+      </div>
+    </div>
+    <div class="cb-pages" id="pg" hidden></div>
+  </div>
+
+  <div class="cb-layout">
+    <section class="cb-results">
+      <div class="cgrid" id="cg"></div>
+    </section>
+    <aside class="cb-filters" id="cb-filters" hidden>
+      <section class="cb-filter" id="cb-category-section"><h3>Categories</h3><div class="cb-options" id="cb-categories"></div><button class="cb-more" id="cb-category-more" type="button" aria-controls="cb-categories" aria-expanded="false" hidden>View more</button><small class="cb-filter-note" id="cb-filter-error"></small></section>
+      <section class="cb-filter" id="cb-loader-section"><h3>Loaders</h3><div class="cb-options" id="cb-loaders"></div></section>
+      <section class="cb-filter" id="cb-environment-section"><h3>Environment</h3><div class="cb-options cb-environments">
+        <button type="button" data-environment="client" aria-pressed="false">Client</button><button type="button" data-environment="server" aria-pressed="false">Server</button>
+      </div></section>
+      <section class="cb-filter"><h3>Game versions</h3><div class="cb-versions" id="cb-versions"></div><button class="cb-more" id="cb-version-more" type="button" aria-controls="cb-versions" aria-expanded="false" hidden>View more</button><select id="vf" aria-label="Game version" hidden></select></section>
+      <button class="cb-clear" id="cb-clear" type="button">Clear filters</button>
+    </aside>
+  </div>
+</div>

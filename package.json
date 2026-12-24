@@ -1,0 +1,61 @@
+{
+  "name": "angkorclient",
+  "version": "1.0.1",
+  "description": "AngKorClient - Minecraft Launcher",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1",
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.angkor.client",
+    "productName": "AngKorClient",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "MrXingKH",
+      "repo": "AngKorClient",
+      "releaseType": "release"
+    },
+    "files": [
+      "main.js",
+      "skinserver.js",
+      "build/icon.ico",
+      "build/icon.png",
+      "config.json",
+      "lib.js",
+      "preload.js",
+      "index.html",
+      "loading.html",
+      "css/**",
+      "js/**",
+      "pages/**",
+      "img/**",
+      "public/build-icons/**",
+      "package.json"
+    ]
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  }
+}

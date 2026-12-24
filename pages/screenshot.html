@@ -1,0 +1,20 @@
+<div class="page screenshots-page">
+  <header class="screenshots-header">
+    <div><h2>Screenshots</h2><p id="screenshots-summary">Loading your screenshots…</p></div>
+    <button class="screenshots-new-group" id="screenshots-new-group" type="button"><i data-ico="plus"></i><span>New group</span></button>
+  </header>
+  <div class="screenshots-toolbar">
+    <label class="screenshots-search"><i data-ico="search"></i><input id="screenshot-search" type="text" placeholder="Search screenshots…" aria-label="Search screenshots"></label>
+    <div class="screenshots-toolbar-actions">
+      <button class="screenshots-tool" id="screenshots-folder" type="button"><i data-ico="folder"></i><span>Open folder</span></button>
+      <button class="screenshots-tool" id="screenshots-refresh" type="button"><i data-ico="refresh"></i><span>Refresh</span></button>
+    </div>
+  </div>
+  <div class="screenshots-controls">
+    <label class="screenshots-select"><span>Sort by</span><select id="screenshots-sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="name">Name</option></select></label>
+    <label class="screenshots-select"><span>Group by</span><select id="screenshots-grouping"><option value="date">Date</option><option value="group">Screenshot group</option></select></label>
+    <button class="screenshots-layout" id="screenshots-layout" type="button" aria-pressed="false"><i data-ico="grid"></i><span>List view</span></button>
+    <div class="screenshots-selection" id="screenshots-selection" hidden><span id="screenshots-selected-count"></span><button class="screenshots-delete-selected" id="screenshots-delete-selected" type="button"><i data-ico="trash"></i><span>Delete selected</span></button></div>
+  </div>
+  <div class="screenshots-content" id="screenshots-content" aria-live="polite"></div>
+</div>

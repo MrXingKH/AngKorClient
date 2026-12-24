@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live output - AngKorClient</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="live-detached-body">
+  <main class="live-detached-main">
+    <div class="live-log-topbar">
+      <label class="live-log-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+        <input id="log-search" type="search" placeholder="Search logs" aria-label="Search logs" autocomplete="off">
+      </label>
+      <label class="live-log-source">
+        <span class="live-log-dot"></span>
+        <select id="log-source" aria-label="Log source">
+          <option value="live">Live Log</option>
+          <option value="file">latest.log</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </label>
+    </div>
+    <div class="live-log-toolbar">
+      <div class="live-log-filters" id="log-filters" role="group" aria-label="Filter logs">
+        <button type="button" class="on" data-level="all" aria-pressed="true">All</button>
+        <button type="button" data-level="error" aria-pressed="false">Error</button>
+        <button type="button" data-level="warn" aria-pressed="false">Warn</button>
+        <button type="button" data-level="info" aria-pressed="false">Info</button>
+      </div>
+      <div class="live-log-actions">
+        <button type="button" id="log-delete" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg><span>Delete</span>
+        </button>
+        <button type="button" id="log-folder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Show in folder</span>
+        </button>
+        <button type="button" id="log-copy" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy log</span>
+        </button>
+        <button type="button" id="log-expand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"></path></svg><span>Expand</span>
+        </button>
+      </div>
+    </div>
+    <section class="live-log-console" id="log-console" aria-label="Live game logs">
+      <pre class="live-log-output" id="liveLog" hidden></pre>
+      <div class="live-log-empty" id="live-log-empty">
+        <div class="live-log-banner"><span id="live-log-message">Press PLAY to start receiving live logs!</span></div>
+        <pre class="live-log-art" aria-hidden="true">       /\
+      /  \
+     /----\
+    /      \
+   /        \
+  /__________\</pre>
+        <button type="button" class="live-log-open-file" id="open-latest-log">›&nbsp; Open latest.log</button>
+      </div>
+      <button type="button" class="live-log-collapse" id="log-collapse" hidden>Collapse</button>
+    </section>
+  </main>
+  <script src="../js/live-output.js"></script>
+</body>
+</html>

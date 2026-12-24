@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AngKorClient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div class="bgfx"><i></i><i></i><i></i></div>
+<header class="drag app-header">
+  <div class="brand"><img src="img/logo.png" alt="AngKorClient logo"><div><span>AngKorClient</span><small>អង្គរ</small></div></div>
+  <div class="grow"></div>
+  <button class="download-center nodrag" id="downloadCenter" type="button" hidden aria-label="Open download tasks" aria-expanded="false"><i data-ico="download"></i><span class="download-badge" id="downloadBadge" hidden></span></button>
+  <button class="live-output nodrag" id="liveOutput" type="button" hidden aria-label="Open live game output"><span class="live-indicator"></span><i data-ico="terminal"></i><span class="live-text">LIVE</span></button>
+  <button class="acct nodrag" id="acct" aria-label="Manage accounts"><img id="acctImg" alt=""><span id="acctName">Sign in</span><i data-ico="chevD"></i></button>
+  <div class="wc nodrag">
+    <span onclick="api.win('min')"><i data-ico="minus"></i></span>
+    <span onclick="api.win('max')"><i data-ico="square"></i></span>
+    <span class="x" onclick="api.win('close')"><i data-ico="close"></i></span>
+  </div>
+</header>
+<div class="download-menu" id="downloadMenu" hidden></div>
+<div class="body">
+  <nav id="nav">
+    <a data-p="play" class="on" aria-label="Play"><b data-ico="play"></b><em data-i="play">PLAY</em></a>
+    <a data-p="profiles" aria-label="Profiles"><b data-ico="grid"></b><em data-i="profiles">PROFILES</em></a>
+    <a data-p="modpacks" aria-label="Modpacks"><b data-ico="sparkles"></b><em data-i="modpacks">MODPACKS</em></a>
+    <a data-p="skins" aria-label="Skins"><b data-ico="user"></b><em data-i="skins">SKINS</em></a>
+    <a data-p="screenshot" aria-label="Screenshots"><b data-ico="image"></b><em>SCREENSHOTS</em></a>
+    <a data-p="settings" aria-label="Settings"><b data-ico="gear"></b><em data-i="settings">SETTINGS</em></a>
+    <small>v1.0.0</small>
+  </nav>
+  <main id="view"></main>
+</div>
+<div id="modal" class="modal"></div><div id="pop" class="pop"></div><div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/add-account.js"></script>
+<script src="js/play.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/create.js"></script>
+<script src="js/content.js"></script>
+<script src="js/instance.js"></script>
+<script src="js/instance-settings.js"></script>
+<script src="js/modpacks.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/screenshot.js"></script>
+<script>App.start()</script>
+</body></html>
