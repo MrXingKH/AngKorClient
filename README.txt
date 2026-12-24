@@ -7,16 +7,17 @@ AngKorClient
 
 Auto-updates
 ------------
-Updates are published to https://github.com/MrXingKH/AngKorClient/releases.
-The GitHub Actions workflow builds and publishes a Windows release when a
-version tag is pushed.
+Launcher source is maintained on the launcher branch; main contains the
+AngKorClient website. Releases are published to
+https://github.com/MrXingKH/AngKorClient/releases. GitHub Actions builds and
+publishes a Windows release when a matching version tag is pushed.
 
 To publish an update:
 1. Increase the version in package.json.
-2. Push the changes to the main branch.
+2. Push the changes to the launcher branch.
 3. Create and push a matching tag, for example:
-     git tag v1.0.1
-     git push origin v1.0.1
+     git tag v1.0.2
+     git push origin v1.0.2
 4. Wait for the "Publish Windows release" workflow to finish in GitHub Actions.
 
 The workflow publishes the installer and update metadata needed by
