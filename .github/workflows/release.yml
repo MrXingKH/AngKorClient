@@ -29,7 +29,14 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: node -e "const tag = process.env.RELEASE_TAG; const version = require('./package.json').version; if (tag !== 'v' + version) { console.error('Release tag must match package.json version (v' + version + ').'); process.exit(1); }"
 
-      - name: Build and publish
-        run: npm run build -- --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build installer and updater metadata
+        run: npm run build -- --publish never
+
+      - name: Publish installer and updater metadata
+        uses: softprops/action-gh-release@v3
+        with:
+          fail_on_unmatched_files: true
+          files: |
+            dist/AngKorClient-Setup-*.exe
+            dist/AngKorClient-Setup-*.exe.blockmap
+            dist/latest.yml

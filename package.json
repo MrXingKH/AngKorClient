@@ -1,6 +1,6 @@
 {
   "name": "angkorclient",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "AngKorClient - Minecraft Launcher",
   "main": "main.js",
   "scripts": {
@@ -20,6 +20,7 @@
   "build": {
     "appId": "com.angkor.client",
     "productName": "AngKorClient",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
     "win": {
       "target": "nsis",
       "icon": "build/icon.ico"
