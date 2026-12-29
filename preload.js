@@ -3,7 +3,7 @@ const inv = n => (...a) => r.invoke(n, ...a);
 contextBridge.exposeInMainWorld('api', {
   page: inv('page'), versions: inv('versions'), loginMS: inv('login-ms'), play: inv('play'),
   defRoot: inv('def-root'), paths: inv('paths'), open: inv('open'), chooseDir: inv('choose-dir'),
-  autostart: inv('autostart'), discordPresence: inv('discord-presence'), checkUpdates: inv('check-updates'), updateState: inv('update-state'),
+  autostart: inv('autostart'), discordPresence: inv('discord-presence'), checkUpdates: inv('check-updates'), updateState: inv('update-state'), installUpdate: inv('install-update'),
   copy: inv('copy'), javaTest: inv('java-test'), clear: inv('clear'), cfKeyStatus: inv('cf-key-status'), cfKeySet: inv('cf-key-set'), cfKeyClear: inv('cf-key-clear'),
   screenshotsList: inv('screenshots-list'), screenshotRename: inv('screenshot-rename'), screenshotDelete: inv('screenshot-delete'),
   screenshotCopy: inv('screenshot-copy'), screenshotsOpenFolder: inv('screenshots-open-folder'),

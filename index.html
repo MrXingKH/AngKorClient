@@ -7,6 +7,7 @@
   <div class="brand"><img src="img/logo.png" alt="AngKorClient logo"><div><span>AngKorClient</span><small>អង្គរ</small></div></div>
   <div class="grow"></div>
   <button class="download-center nodrag" id="downloadCenter" type="button" hidden aria-label="Open download tasks" aria-expanded="false"><i data-ico="download"></i><span class="download-badge" id="downloadBadge" hidden></span></button>
+  <button class="update-reload nodrag" id="updateReload" type="button" hidden><i data-ico="refresh"></i>Reload to update</button>
   <button class="live-output nodrag" id="liveOutput" type="button" hidden aria-label="Open live game output"><span class="live-indicator"></span><i data-ico="terminal"></i><span class="live-text">LIVE</span></button>
   <button class="acct nodrag" id="acct" aria-label="Manage accounts"><img id="acctImg" alt=""><span id="acctName">Sign in</span><i data-ico="chevD"></i></button>
   <div class="wc nodrag">
@@ -16,6 +17,11 @@
   </div>
 </header>
 <div class="download-menu" id="downloadMenu" hidden></div>
+<section class="update-notice" id="updateNotice" role="status" aria-live="polite" hidden>
+  <div class="update-notice-heading"><span class="update-notice-icon"><i data-ico="check"></i></span><b>Download complete</b><button class="update-notice-close" id="updateNoticeClose" type="button" aria-label="Dismiss notification"><i data-ico="close"></i></button></div>
+  <p id="updateNoticeText">AngKorClient has finished downloading an update.</p>
+  <div class="update-notice-actions"><button class="update-notice-install" id="updateNoticeInstall" type="button">Reload to update</button><button class="update-notice-changelog" id="updateNoticeChangelog" type="button">Changelog</button></div>
+</section>
 <div class="body">
   <nav id="nav">
     <a data-p="play" class="on" aria-label="Play"><b data-ico="play"></b><em data-i="play">PLAY</em></a>

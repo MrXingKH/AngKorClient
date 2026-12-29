@@ -1,6 +1,6 @@
 {
   "name": "angkorclient",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "AngKorClient - Minecraft Launcher",
   "main": "main.js",
   "scripts": {

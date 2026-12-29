@@ -40,26 +40,16 @@ autoUpdater.on('error', error => {
   console.error('[Updater] Update failed:', error);
   setUpdateStatus({ state: 'error', message: 'Update check or download failed.' });
 });
-autoUpdater.on('update-downloaded', info => {
-  setUpdateStatus({ state: 'downloaded', version: info.version });
-  dialog.showMessageBox(win, {
-    type: 'info',
-    title: 'AngKorClient update ready',
-    message: `Version ${info.version} has been downloaded.`,
-    detail: 'Restart AngKorClient now to install the update.',
-    buttons: ['Restart now', 'Later'],
-    defaultId: 0,
-    cancelId: 1
-  }).then(({ response }) => {
-    if (response === 0) autoUpdater.quitAndInstall();
-  }).catch(error => console.error('[Updater] Could not show restart prompt:', error));
-});
+autoUpdater.on('update-downloaded', info => setUpdateStatus({ state: 'downloaded', version: info.version }));
 
 const appIcon = path.join(__dirname, 'build', 'icon.ico');
 const DISCORD_CLIENT_ID = '1552686373037940887';
 const DISCORD_SERVER_URL = 'https://discord.gg/9RewsGrvs7';
 app.setPath('userData', path.join(app.getPath('appData'), 'AngKorClient'));
 app.setName('AngKorClient');
+const hasSingleInstanceLock = app.requestSingleInstanceLock();
+if (!hasSingleInstanceLock) app.quit();
+else app.on('second-instance', () => showLauncher());
 
 let win, loadingWin, liveOutputWindow = null, liveOutputWindowReady = false, liveOutputState = null, current = null, tray = null;
 let hiddenToTray = false, isQuitting = false;
@@ -158,7 +148,7 @@ function connectDiscord() {
 }
 
 if (process.platform === 'win32') app.setAppUserModelId('com.angkor.client');
-app.whenReady().then(() => {
+if (hasSingleInstanceLock) app.whenReady().then(() => {
   connectDiscord();
   loadingWin = new BrowserWindow({
     width: 1180, height: 720, minWidth: 980, minHeight: 620, maximizable: false, fullscreenable: false, frame: false, show: false, backgroundColor: '#08070d',
@@ -329,6 +319,11 @@ ipcMain.handle('discord-presence', (_, enabled) => {
 });
 ipcMain.handle('check-updates', () => checkForUpdates());
 ipcMain.handle('update-state', () => updateStatus);
+ipcMain.handle('install-update', () => {
+  if (updateStatus.state !== 'downloaded') return { ok: false, error: 'No downloaded update is ready to install.' };
+  autoUpdater.quitAndInstall();
+  return { ok: true };
+});
 ipcMain.handle('copy', (_, t) => clipboard.writeText(t));
 function getScreenshotPath(root, id) {
   if (typeof root !== 'string' || !root.trim() || typeof id !== 'string' || !id.trim()) {

@@ -20,7 +20,7 @@ App.pages.skins = () => {
   };
   const preview = async () => {
     const sk = await App.activeSkin(), h = $('#sp3d');
-    if (sk && h && h.isConnected) App.skin3d(h, sk.data, sk.model, { fit: true, idle: true, life: true, offsetY: 28, cape: sk.cape && sk.cape.data });
+    if (sk && h && h.isConnected) App.skin3d(h, sk.data, sk.model, { fit: true, idle: true, life: true, walk: true, offsetY: 28, cape: sk.cape && sk.cape.data });
   };
   const select = async id => {
     App.setSkinSelection(id); App.save(); draw(); preview(); App.renderAcct();
@@ -120,7 +120,7 @@ App.pages.skins = () => {
       <h4>Cape</h4><div class="capes" id="ecapes"></div></div></div>
       <div class="ef"><button class="btn" id="ec">${ico('close')} Cancel</button><button class="btn pri" id="es">${ico('check')} Save skin</button></div>
       <input type="file" id="ef1" accept="image/png" style="display:none"><input type="file" id="ef2" accept="image/png" style="display:none">`, 'wide skin-editor');
-    const prev = () => App.skin3d($('#ep'), draft.data, draft.model, { scale: 8, idle: true, life: true, cape: draft.cape && draft.cape.data, angle: -28 });
+    const prev = () => App.skin3d($('#ep'), draft.data, draft.model, { scale: 8, idle: true, life: true, walk: true, cape: draft.cape && draft.cape.data, angle: -28 });
     const capeFront = (data, cb) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = 10; c.height = 16; const g = c.getContext('2d'); const k = i.width / 64; g.drawImage(i, k, k, 10 * k, 16 * k, 0, 0, 10, 16); cb(c.toDataURL()); }; i.src = data; };
     const drawCapes = () => {
       $$('.rd').forEach(r => { r.classList.toggle('on', r.dataset.m === draft.model); $('input', r).checked = r.dataset.m === draft.model; });

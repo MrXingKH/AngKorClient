@@ -349,6 +349,7 @@ const App = {
       : p === 'create' && underlay
         ? `<div class="create-underlay" aria-hidden="true" inert>${underlay}</div>${page}`
         : page;
+    view.scrollTop = 0;
     App.icons(view); await App.pages[p](); App.refreshGame(); App.stagger(view);
   },
   acct() { return App.S.accounts.find(a => a.id === App.S.acc); },
@@ -844,14 +845,15 @@ const App = {
         };
         if (o.auto) run();
         if (o.hover) { host.onmouseenter = () => { host._hover = true; run(); }; host.onmouseleave = () => { host._hover = false; }; }
-        if (o.walk && moving.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const canAnimate = !document.body.classList.contains('reduce-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (o.walk && moving.length && canAnimate) {
           let started = 0;
           const step = now => {
             if (!host.isConnected || host._bid !== bid) return;
             if (!started) started = now;
             const phase = (now - started) * .004;
             moving.forEach(part => {
-              if (part.limb === 'head') return;
+              if (part.limb === 'head' || (o.life && part.limb === 'arm')) return;
               const phaseShift = part.limb === 'arm'
                 ? (part.side < 0 ? 0 : Math.PI)
                 : (part.side < 0 ? Math.PI : 0);
@@ -862,7 +864,7 @@ const App = {
           };
           requestAnimationFrame(step);
         }
-        if (o.life && moving.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (o.life && moving.length && canAnimate) {
           const t0 = performance.now();
           const pulse = (c, a, b) => {
             const p = Math.min(1, Math.max(0, (c - a) / (b - a)));
@@ -881,7 +883,8 @@ const App = {
               } else if (part.limb === 'arm') {
                 const sway = Math.sin(t * 1.6 + (part.side < 0 ? 0 : Math.PI)) * 1.5;
                 const lift = part.side < 0 ? tilt * 48 : 0;
-                part.el.style.transform = part.transform.replace(/rotateX\([^)]*\)/, `rotateX(${part.base + sway + lift}deg)`);
+                const gait = o.walk ? Math.sin(t * 4 + (part.side < 0 ? 0 : Math.PI)) * 13 : 0;
+                part.el.style.transform = part.transform.replace(/rotateX\([^)]*\)/, `rotateX(${part.base + sway + gait + lift}deg)`);
               }
             });
             requestAnimationFrame(frame);
@@ -902,13 +905,35 @@ const App = {
   runLog: {},
   downloadTasks: {},
   downloadGroups: { active: true, complete: true },
+  formatDownloadSize(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) return '';
+    if (bytes < 1024) return `${Math.round(bytes)} B`;
+    if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / 1048576).toFixed(1)} MB`;
+  },
+  formatDownloadEta(seconds) {
+    if (!Number.isFinite(seconds) || seconds <= 0) return '';
+    const minutes = Math.floor(seconds / 60);
+    return minutes ? `${minutes}m` : `${Math.ceil(seconds)}s`;
+  },
   launchSub(p) { return p ? `${p.name} · ${LOADERS[p.loader || 'vanilla']} ${p.version}` : 'No profile — add one'; },
   fmtClock(ms) { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(r).padStart(2, '0'); },
   trackDownload(event) {
     if (!event || !event.id) return;
-    const task = { ...(App.downloadTasks[event.id] || {}), ...event };
-    task.updatedAt = Date.now();
+    const previous = App.downloadTasks[event.id] || {};
+    const now = Date.now();
+    const task = { ...previous, ...event, updatedAt: now };
+    task.startedAt = event.state === 'start' ? now : previous.startedAt || now;
+    if (Number.isFinite(event.received) && event.total > 0) {
+      const elapsed = (now - (previous.sampleAt || previous.startedAt || now)) / 1000;
+      const bytes = event.received - (Number.isFinite(previous.received) ? previous.received : 0);
+      if (bytes > 0 && elapsed > 0) {
+        const rate = bytes / elapsed;
+        task.bytesPerSecond = previous.bytesPerSecond ? previous.bytesPerSecond * 0.65 + rate * 0.35 : rate;
+      }
+      task.sampleAt = now;
+    }
     if (!Object.prototype.hasOwnProperty.call(event, 'detail')) delete task.detail;
     task.percent = Number.isFinite(event.percent) ? Math.max(0, Math.min(100, event.percent))
       : event.total > 0 && Number.isFinite(event.received) ? Math.max(0, Math.min(100, event.received / event.total * 100)) : null;
@@ -986,12 +1011,21 @@ const App = {
         : task.icon ? `<img src="${App.esc(task.icon)}" alt="">` : `<span>${ico('download')}</span>`;
       const subtitle = done
         ? `${App.formatTaskAge(task.completedAt)} · ${task.detail || task.category || 'Download'}`
-        : `${task.percent == null ? 'Downloading...' : `${Math.round(task.percent)}%`}${task.detail ? ` · ${task.detail}` : ''}`;
+        : task.detail || `Downloading ${task.category && task.category !== 'Downloads' ? String(task.category).toLowerCase() : 'content'}`;
       const progress = !done ? `<div class="download-progress ${task.percent == null ? 'indeterminate' : ''}"><i style="width:${Math.round(task.percent || 0)}%"></i></div>` : '';
+      const transfer = Number.isFinite(task.received) && task.total > 0
+        ? `${App.formatDownloadSize(task.received)} / ${App.formatDownloadSize(task.total)}`
+        : task.percent == null ? 'Preparing download' : `${Math.round(task.percent)}%`;
+      const eta = task.bytesPerSecond > 0 && task.total > task.received
+        ? App.formatDownloadEta((task.total - task.received) / task.bytesPerSecond) : '';
       return `<article class="download-task ${done && task.state === 'error' ? 'error' : ''}">
         <div class="download-task-icon">${icon}</div>
-        <div class="download-task-body"><b title="${App.esc(task.name || 'Download')}">${App.esc(task.name || 'Download')}</b><small>${App.esc(done && task.state === 'error' ? `Failed · ${task.error || subtitle}` : subtitle)}</small>${progress}</div>
-        ${done ? `<button class="download-remove" type="button" aria-label="Remove task" title="Remove task" data-remove-download="${App.esc(taskId)}">${ico('trash')}</button>` : ''}
+        <div class="download-task-content">
+          <div class="download-task-heading"><div class="download-task-body"><b title="${App.esc(task.name || 'Download')}">${App.esc(task.name || 'Download')}</b><small>${App.esc(done && task.state === 'error' ? `Failed · ${task.error || subtitle}` : subtitle)}</small></div>
+            ${done ? `<button class="download-remove" type="button" aria-label="Remove task" title="Remove task" data-remove-download="${App.esc(taskId)}">${ico('trash')}</button>` : ''}
+          </div>
+          ${progress}${!done ? `<div class="download-task-meta"><span>${App.esc(transfer)}</span><span>${eta ? `${App.esc(eta)} left` : ''}</span></div>` : ''}
+        </div>
       </article>`;
     }).join('');
     const activeOpen = App.downloadGroups.active, completeOpen = App.downloadGroups.complete;
@@ -1016,6 +1050,46 @@ const App = {
     const center = $('#downloadCenter');
     if (center) center.setAttribute('aria-expanded', String(!menu.hidden));
     App.positionDownloadMenu();
+  },
+  updateLauncherStatus(status) {
+    if (!status || !status.state) return;
+    const reload = $('#updateReload'), notice = $('#updateNotice');
+    const ready = status.state === 'downloaded';
+    if (reload) reload.hidden = !ready;
+    if (!notice) return;
+    if (ready) {
+      const message = status.version
+        ? `AngKorClient ${status.version} has finished downloading.`
+        : 'AngKorClient has finished downloading an update.';
+      $('#updateNoticeText').textContent = message;
+      notice.hidden = App._updateNoticeDismissed === true;
+    } else {
+      notice.hidden = true;
+      App._updateNoticeDismissed = false;
+    }
+  },
+  async installLauncherUpdate() {
+    if (App._installingUpdate) return;
+    App._installingUpdate = true;
+    const buttons = [$('#updateReload'), $('#updateNoticeInstall')];
+    buttons.forEach(button => { if (button) button.disabled = true; });
+    try {
+      const result = await api.installUpdate();
+      if (!result || !result.ok) App.toast(result && result.error || 'Could not install the update.');
+    } catch (error) {
+      App.toast(`Could not install the update: ${error.message || error}`);
+    } finally {
+      App._installingUpdate = false;
+      buttons.forEach(button => { if (button) button.disabled = false; });
+    }
+  },
+  async openUpdateChangelog() {
+    try {
+      const opened = await api.openUrl('https://github.com/MrXingKH/AngKorClient/releases');
+      if (!opened) App.toast('Could not open the changelog.');
+    } catch (error) {
+      App.toast(`Could not open the changelog: ${error.message || error}`);
+    }
   },
   async openLiveOutput() {
     const g = App.game, p = g.p;
@@ -1128,6 +1202,13 @@ const App = {
     $$('#nav a[data-p]').forEach(a => a.onclick = () => App.go(a.dataset.p));
     $('#acct').onclick = e => { e.stopPropagation(); if (!S.accounts.length) App.addAccount(); else App.accMenu(); };
     $('#downloadCenter').onclick = () => App.toggleDownloadMenu();
+    $('#updateReload').onclick = () => App.installLauncherUpdate();
+    $('#updateNoticeInstall').onclick = () => App.installLauncherUpdate();
+    $('#updateNoticeChangelog').onclick = () => App.openUpdateChangelog();
+    $('#updateNoticeClose').onclick = () => {
+      App._updateNoticeDismissed = true;
+      $('#updateNotice').hidden = true;
+    };
     $('#liveOutput').onclick = () => App.openLiveOutput();
     App.renderDownloads();
     document.addEventListener('mousedown', e => {
@@ -1183,6 +1264,7 @@ const App = {
       if (App.onMp) App.onMp(p);
     });
     api.onUpdateStatus(status => {
+      App.updateLauncherStatus(status);
       if (status.state === 'downloading' || status.state === 'progress') App.trackDownload({
         id: 'launcher-update', name: `AngKorClient update${status.version ? ` ${status.version}` : ''}`,
         state: 'progress', percent: status.percent
@@ -1190,6 +1272,9 @@ const App = {
       else if (status.state === 'downloaded') App.trackDownload({ id: 'launcher-update', name: 'AngKorClient update', state: 'done', percent: 100 });
       else if (status.state === 'error' && App.downloadTasks['launcher-update'])
         App.trackDownload({ id: 'launcher-update', name: 'AngKorClient update', state: 'error', error: status.message });
+    });
+    api.updateState().then(status => App.updateLauncherStatus(status)).catch(error => {
+      console.warn('Could not read update status:', error);
     });
     api.onRepair(f => App.toast('A damaged file (' + f + ') was removed. Press Play again to repair it.'));
     const modrinthTags = await api.mrTags();
