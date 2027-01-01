@@ -135,7 +135,7 @@ App.pages.profiles = () => {
         S.sel = i; App.save();
         if (!a) return draw();
         if (a === 'open') { App.instFilter = 'all'; App.instTab = 'content'; App.go('instance'); }
-        if (a === 'play') { const g = App.game; if (g.state === 'running' && g.p.id === p.id) return App.stopGame(); if (g.state !== 'idle') return App.toast('A game is already running.'); App.autoLaunch = true; App.go('play'); }
+        if (a === 'play') { const g = App.game; if (g.state === 'running' && g.p.id === p.id) return App.stopGame(); if (g.state !== 'idle') return App.toast('A game is already running.'); App.launchGame(p); }
         if (a === 'mods') { App.instFilter = 'mod'; App.instTab = 'content'; App.go('instance'); }
         if (a === 'rp') { App.instFilter = 'resourcepack'; App.instTab = 'content'; App.go('instance'); }
         if (a === 'more') {

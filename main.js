@@ -103,7 +103,7 @@ function publishDiscordActivity() {
   if (rpcOptions.setupName && rpcProfileName) activity.state = rpcProfileName.slice(0, 128);
   else delete activity.state;
   const buttons = [];
-  if (rpcOptions.website) buttons.push({ label: 'Website', url: 'https://angkorclient.net/store' });
+  if (rpcOptions.website) buttons.push({ label: 'Website', url: 'https://hosing.angkorclient.workers.dev/' });
   if (rpcOptions.join) buttons.push({ label: 'Discord Server', url: DISCORD_SERVER_URL });
   if (buttons.length) activity.buttons = buttons;
   else delete activity.buttons;

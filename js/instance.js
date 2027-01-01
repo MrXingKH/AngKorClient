@@ -14,7 +14,7 @@ App.pages.instance = async () => {
   $('#iicon').onclick = () => App.openIconEditor(p.icon, icon => { p.icon = icon; App.save(); $('#iicon').innerHTML = App.picon(p.icon, 64) + `<span class="instance-icon-edit">${ico('edit')}</span>`; });
   $('#iname').textContent = p.name;
   $('#imeta').innerHTML = `<span>${ico('box')} ${LOADERS[p.loader || 'vanilla']} ${esc(p.version)}</span><span>${ico('clock')} ${App.fmtDur(p.playMs)}</span><span>${App.fmtAgo(p.lastPlayed)}</span>`;
-  $('#iplay').onclick = () => { const g = App.game; if (g.state === 'running' && g.p.id === p.id) return App.stopGame(); if (g.state !== 'idle') return App.toast('A game is already running.'); App.autoLaunch = true; App.go('play'); };
+  $('#iplay').onclick = () => { const g = App.game; if (g.state === 'running' && g.p.id === p.id) return App.stopGame(); if (g.state !== 'idle') return App.toast('A game is already running.'); App.launchGame(p); };
   $('#iset').onclick = () => App.go('instance-settings');
   $('#imore').onclick = e => {
     const m = App.menu(`<div class="it" data-x="open">${ico('folder')} Open Folder</div><div class="it rd" data-x="del">${ico('trash')} Delete</div>`, e.currentTarget, true);

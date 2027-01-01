@@ -461,7 +461,7 @@ App.pages.play = async () => {
   drawActiveProfile();
 
   /* ---------- News ---------- */
-  $('#news-show').onclick = $('#news-banner').onclick = () => api.openUrl('https://angkorclient.net/store');
+  $('#news-show').onclick = $('#news-banner').onclick = () => api.openUrl('https://hosing.angkorclient.workers.dev/');
 
   /* ---------- Launch ---------- */
   function launchProfile(profile) {

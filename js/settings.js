@@ -200,7 +200,7 @@ App.pages.settings = async () => {
           previewElapsed.textContent = `${hours ? `${hours}:` : ''}${hours ? String(minutes).padStart(2,'0') : minutes}:${String(seconds).padStart(2,'0')}`;
         }, 1000);
       }
-      if ($('#discord-preview-site')) $('#discord-preview-site').onclick = () => api.openUrl('https://angkorclient.net/store');
+      if ($('#discord-preview-site')) $('#discord-preview-site').onclick = () => api.openUrl('https://hosing.angkorclient.workers.dev/');
       if ($('#discord-preview-server')) $('#discord-preview-server').onclick = () => api.openUrl('https://discord.gg/9RewsGrvs7');
     }
     if (id === 'background') {

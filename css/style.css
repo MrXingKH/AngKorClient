@@ -324,6 +324,47 @@ h2{position:relative;padding-bottom:12px}
 .hero .s3d{position:absolute;top:66px;bottom:138px;left:0;right:0;z-index:1}
 .launch{background:linear-gradient(180deg,var(--o1),var(--o2))}.more{background:var(--o2)}
 .dlg{border-top:2px solid var(--o1)}.dlg.wide{width:680px}.pop{border-top:2px solid var(--o1)}
+.dlg.mp-install-dialog{width:620px;max-width:calc(100vw - 28px);max-height:calc(100vh - 28px);overflow:hidden;padding:0;border:1px solid color-mix(in srgb,var(--o1) 38%,#273249);border-radius:16px;background:linear-gradient(145deg,#171a28 0%,#10131d 76%,#1a1a20 100%);box-shadow:0 24px 70px #000c,0 0 0 1px #ffffff08}
+.mp-install-head{display:flex;min-height:62px;align-items:center;gap:16px;padding:0 18px 0 22px;border-bottom:1px solid #293044}
+.mp-install-head h3{flex:1;margin:0;color:#f5f6fa;font-size:20px;line-height:1.2}
+.mp-install-close{display:grid;width:38px;height:38px;place-items:center;flex:none;border:1px solid #353b4b;border-radius:9px;background:#242735;color:#cdd1dc}
+.mp-install-close:hover{border-color:color-mix(in srgb,var(--o1) 55%,transparent);background:color-mix(in srgb,var(--o1) 8%,#242735);color:#fff}
+.mp-install-close svg{width:17px;height:17px;margin:0}
+.mp-install-summary{display:flex;align-items:center;gap:14px;margin:18px 22px 4px;padding:12px;border:1px solid #2d3344;border-radius:12px;background:linear-gradient(135deg,#202437,#171925)}
+.mp-install-summary img{width:64px;height:64px;flex:none;border:1px solid #3a4052;border-radius:12px;background:var(--card2);object-fit:cover}
+.mp-install-summary>div{min-width:0}
+.mp-install-summary b{display:block;margin-bottom:5px;color:#f1f2f6;font-size:12px}
+.mp-install-summary p{max-height:58px;margin:0;overflow:auto;color:#aeb3c2;font-size:12px;line-height:1.55;scrollbar-width:thin}
+.mp-install-fields{padding:8px 22px 0}
+.mp-install-fields label{margin:12px 0 7px;color:#aeb3c2;font-size:12px;font-weight:700}
+.mp-install-fields input[type=text],.mp-install-fields select{height:44px;border:1px solid #343b50;border-radius:9px;background:#11141f;color:#f4f5f8}
+.mp-install-fields input[type=text]:focus,.mp-install-fields select:focus{border-color:var(--o1);box-shadow:0 0 0 3px color-mix(in srgb,var(--o1) 12%,transparent)}
+.mp-native-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.mp-control{display:flex;align-items:center;gap:8px;margin:0;color:#aeb3c2;font-size:12px;font-weight:700}
+.mp-sort,.mp-view{position:relative}
+.mp-sort{width:150px}.mp-view{width:76px}
+.mp-sort>.cb-dropdown-trigger,.mp-view>.cb-dropdown-trigger{height:34px;justify-content:space-between;border:1px solid #30313a;border-radius:8px;background:#17181e;font-size:12px}
+.mp-sort>.cb-dropdown-trigger span,.mp-view>.cb-dropdown-trigger span{flex:1;text-align:left}
+.mp-view .cb-dropdown-menu{right:0;left:auto;min-width:76px}
+.mp-view .cb-dropdown-menu button{text-align:center}
+.mp-install-version{position:relative}
+.mp-install-version-trigger{display:flex;width:100%;height:44px;align-items:center;justify-content:space-between;padding:0 12px;border:1px solid #343b50;border-radius:9px;background:#11141f;color:#f4f5f8;text-align:left;font:inherit;font-size:12px}
+.mp-install-version-trigger:hover,.mp-install-version-trigger[aria-expanded=true]{border-color:var(--o1);background:#161925}
+.mp-install-version-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-install-version-trigger svg{width:14px;height:14px;color:#aeb3c2}
+.mp-install-version-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.mp-install-version-menu{position:fixed;z-index:1001;overflow:auto;padding:5px;border:1px solid #343b50;border-radius:9px;background:#171925;box-shadow:0 16px 40px #000b;scrollbar-width:thin;scrollbar-color:#454c60 #171925}
+.mp-install-version-menu[hidden]{display:none}
+.mp-install-version-menu button{display:block;width:100%;min-height:34px;padding:7px 9px;border:0;border-radius:6px;background:transparent;color:#dfe3ec;text-align:left;font:inherit;font-size:12px}
+.mp-install-version-menu button:hover,.mp-install-version-menu button.on{background:#2b313f;color:#fff}
+.mp-install-version-menu button.on{background:#315b86;color:#fff}
+.mp-install-progress{margin:12px 22px 0}
+.mp-install-progress small{display:block;margin-top:6px;color:#aeb3c2;font-size:11px}
+.mp-install-dialog>.err{min-height:18px;margin:8px 22px 0}
+.mp-install-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding:14px 22px;border-top:1px solid #293044;background:#12141e}
+.mp-install-footer .btn{min-height:42px;padding:0 18px;border-radius:9px}
+.mp-install-footer .btn.pri{min-width:118px;border:0;background:linear-gradient(110deg,var(--o1),var(--o2));color:var(--accent-ink);font-weight:800}
+.mp-install-footer .btn.pri:disabled{opacity:.45;filter:grayscale(.15)}
 .dlg.account-dlg{position:relative;overflow:hidden;width:512px;height:418px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:0 4.5%;background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--o2) 13%,transparent),transparent 44%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--o2) 11%,transparent),transparent 43%),linear-gradient(135deg,#11100da6,#090a0d9e 66%);border:1px solid color-mix(in srgb,var(--o1) 38%,transparent);border-radius:20px;box-shadow:0 24px 70px #0009,0 0 0 1px color-mix(in srgb,var(--o1) 5%,transparent)}
 #modal:has(.account-dlg){background:#0004;backdrop-filter:blur(1px)}
 .account-dlg:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:linear-gradient(115deg,transparent 0 72%,#ffffff10 72.2% 72.5%,transparent 72.8%),radial-gradient(#ffffff44 .7px,transparent .8px);background-size:auto,32px 32px}
